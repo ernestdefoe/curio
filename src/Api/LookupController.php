@@ -24,7 +24,7 @@ use Psr\Http\Server\RequestHandlerInterface;
  *                       lang = the card language picked ("ja"), for card sources;
  *                       text = search q as a title even when it is all digits.
  *                       A barcode with barcodes switched off is refused (403).
- *   {source, id}      → {workId}: the stored work for a result (fetched once, shared)
+ *   {source, id}      → {workId}: the stored work for a result (fetched once, shared).
  *
  * POST so it carries the CSRF token; each call can cost the forum outbound
  * requests, so members get a few dozen a minute.

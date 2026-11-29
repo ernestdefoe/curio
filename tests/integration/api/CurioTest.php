@@ -651,12 +651,12 @@ class CurioTest extends TestCase
     public function a_storygraph_export_brings_its_quarter_star_ratings_as_halves(): void
     {
         $id = $this->newCollection(3, [], 'books');
-        $csv = "Title,Authors,Contributors,ISBN/UID,Format,Read Status,Date Added,Last Date Read,Dates Read,Read Count,Moods,Pace,Character- or Plot-Driven?,Strong Character Development?,Loveable Characters?,Diverse Characters?,Flawed Characters?,Star Rating,Review,Content Warnings,Content Warning Description,Tags,Owned?
-"
-            ."Piranesi,Susanna Clarke,,9781635575996,hardcover,read,2024/01/02,,,1,,,,,,,,3.75,,,,,Yes
-"
-            ."Circe,Madeline Miller,,9780316556347,paperback,to-read,2024/01/03,,,0,,,,,,,,,,,,,No
-";
+        $csv = 'Title,Authors,Contributors,ISBN/UID,Format,Read Status,Date Added,Last Date Read,Dates Read,Read Count,Moods,Pace,Character- or Plot-Driven?,Strong Character Development?,Loveable Characters?,Diverse Characters?,Flawed Characters?,Star Rating,Review,Content Warnings,Content Warning Description,Tags,Owned?
+'
+            .'Piranesi,Susanna Clarke,,9781635575996,hardcover,read,2024/01/02,,,1,,,,,,,,3.75,,,,,Yes
+'
+            .'Circe,Madeline Miller,,9780316556347,paperback,to-read,2024/01/03,,,0,,,,,,,,,,,,,No
+';
 
         $this->assertSame('storygraph', $this->json($this->upload(3, $id, $csv))['format']);
         $rows = $this->database()->table('curio_items')->where('collection_id', $id)->orderBy('position')->get();

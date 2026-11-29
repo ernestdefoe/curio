@@ -4,8 +4,8 @@ namespace Ernestdefoe\Curio\Api;
 
 use Ernestdefoe\Curio\Collection;
 use Ernestdefoe\Curio\Settings;
-use Ernestdefoe\Curio\Type;
 use Ernestdefoe\Curio\Storage\Images;
+use Ernestdefoe\Curio\Type;
 use Flarum\Http\RequestUtil;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Contracts\Cache\Repository as Cache;

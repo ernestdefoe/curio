@@ -105,6 +105,7 @@ class YgoProDeck implements Source, Paged
     {
         foreach (array_unique([$code, self::english($code)]) as $asked) {
             $this->budget->spend('ygoprodeck', 10, 5000);
+
             try {
                 $id = $this->http->json('ygoprodeck', self::SETS_URL, ['setcode' => $asked])['id'] ?? null;
             } catch (LookupException $e) {

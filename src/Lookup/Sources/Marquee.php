@@ -2,9 +2,9 @@
 
 namespace Ernestdefoe\Curio\Lookup\Sources;
 
+use Closure;
 use Ernestdefoe\Curio\Lookup\LookupException;
 use Ernestdefoe\Curio\Lookup\Source;
-use Closure;
 use Throwable;
 
 /**

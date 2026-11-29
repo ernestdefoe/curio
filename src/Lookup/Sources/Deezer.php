@@ -67,6 +67,7 @@ class Deezer implements Source
 
         if (isset($data['error'])) {
             $code = (int) ($data['error']['code'] ?? 0);
+
             throw new LookupException("Deezer error $code", in_array($code, [4, 700], true));
         }
 
