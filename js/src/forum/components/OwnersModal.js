@@ -3,8 +3,8 @@ import Modal from 'flarum/common/components/Modal';
 import Avatar from 'flarum/common/components/Avatar';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
 import username from 'flarum/common/helpers/username';
-import { t, locale } from '../util';
-import { optionLabel } from '../../common/labels';
+import { t } from '../util';
+import { facetLabel } from './bits';
 import Stars from './Stars';
 import useStyles from '../styles';
 
@@ -40,11 +40,6 @@ export default class OwnersModal extends Modal {
     return t('item.owners_title', { title: this.attrs.title });
   }
 
-  facet(item) {
-    const field = (item.collection()?.type()?.fields() || []).find((f) => f.kind === 'select');
-    return field && item.facet() ? optionLabel(field, item.facet(), locale()) : null;
-  }
-
   content() {
     if (!this.items)
       return (
@@ -64,7 +59,7 @@ export default class OwnersModal extends Modal {
         <ul className="CurioOwners">
           {this.items.map((item) => {
             const user = item.collection()?.user();
-            const facet = this.facet(item);
+            const facet = facetLabel(item);
             return (
               <li>
                 <button type="button" className="CurioOwners-row" onclick={() => this.open(item)}>

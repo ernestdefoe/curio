@@ -8,7 +8,7 @@ import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
 import Placeholder from 'flarum/common/components/Placeholder';
 import { t, text, label, collectionUrl, PROGRESS } from '../util';
 import { optionLabel } from '../../common/labels';
-import { typeBadge, statusPill, progressPill, gradedBadge, conditionPill, owner, cover } from './bits';
+import { typeBadge, itemMeta, statusPill, progressPill, gradedBadge, conditionPill, owner, cover } from './bits';
 import GridSort from '../../common/gridSort';
 import ItemModal from './ItemModal';
 import ItemEditModal from './ItemEditModal';
@@ -128,7 +128,7 @@ export default class CollectionPage extends Page {
             this.view_ === 'list' ? (
               this.list(type)
             ) : (
-              this.grid(type, facetField)
+              this.grid(type)
             )
           ) : this.loading ? null : (
             <Placeholder text={t('page.empty')} />
@@ -400,14 +400,13 @@ export default class CollectionPage extends Page {
     if (on && this.more) this.load(false);
   }
 
-  grid(type, facetField) {
+  grid(type) {
     const shape = type ? type.shape() : 'portrait';
 
     return (
       <ul className={'CurioGrid' + (this.arranging ? ' is-arranging' : '')} data-sortable={this.arranging ? 'true' : undefined}>
         {this.items.map((item, index) => {
           const wanted = item.status() === 'wishlist';
-          const facet = facetField && item.facet() ? optionLabel(facetField, item.facet(), app.translator.getLocale()) : null;
           const attrs = this.arranging ? this.sorter.attrs(index) : { onclick: () => this.open(item.id()) };
 
           return (
@@ -427,8 +426,7 @@ export default class CollectionPage extends Page {
                 {this.arranging ? <Icon name="fas fa-grip" className="CurioItemCard-grip" /> : null}
               </button>
               <div className="CurioItemCard-title">{item.displayTitle()}</div>
-              <div className="CurioItemCard-sub">{[item.subtitle(), item.year()].filter(Boolean).join(' · ')}</div>
-              {facet ? <span className="CurioItemCard-field">{facet}</span> : null}
+              {itemMeta(item, type)}
               {item.rating() != null ? <Stars value={item.rating()} small /> : null}
               {this.state(item, type)}
             </li>

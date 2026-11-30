@@ -5,7 +5,21 @@ import Avatar from 'flarum/common/components/Avatar';
 import Button from 'flarum/common/components/Button';
 import Select from 'flarum/common/components/Select';
 import username from 'flarum/common/helpers/username';
-import { t, text, label, collectionUrl, CONDITIONS } from '../util';
+import { t, text, label, locale, collectionUrl, CONDITIONS } from '../util';
+import { optionLabel } from '../../common/labels';
+
+/** The type's first choice (a game's platform, a record's format) as the reader reads it, not its stored key. */
+export function facetLabel(item, type = item.collection()?.type()) {
+  const field = (type?.fields() || []).find((f) => f.kind === 'select');
+  return field && item.facet() ? optionLabel(field, item.facet(), locale()) : null;
+}
+
+/** An item card's lines under the title: maker · year, then the platform chip. */
+export function itemMeta(item, type) {
+  const sub = [item.subtitle(), item.year()].filter(Boolean).join(' · ');
+  const facet = facetLabel(item, type);
+  return [sub ? <div className="CurioItemCard-sub">{sub}</div> : null, facet ? <span className="CurioItemCard-field">{facet}</span> : null];
+}
 
 /** The type's badge; `linked` makes it lead to every collection of that type. */
 export function typeBadge(type, extra = '', linked = false) {

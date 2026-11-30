@@ -5,7 +5,7 @@ import Icon from 'flarum/common/components/Icon';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
 import Placeholder from 'flarum/common/components/Placeholder';
 import { t, text, collectionUrl } from '../util';
-import { collectionCard, cover, listTabs } from './bits';
+import { collectionCard, cover, itemMeta, listTabs } from './bits';
 import Stars from './Stars';
 import GridSort from '../../common/gridSort';
 import CollectionEditModal from './CollectionEditModal';
@@ -177,7 +177,7 @@ export default class UserCollectionsPage extends UserPage {
                     <button type="button" onclick={() => app.modal.show(ItemModal, { itemId: item.id() })}>
                       {cover(item.coverUrl(), item.collection()?.type()?.shape(), false)}
                       <span className="CurioItemCard-title">{item.displayTitle()}</span>
-                      {item.facet() ? <span className="CurioStrip-facet">{item.facet()}</span> : null}
+                      {itemMeta(item)}
                       {item.rating() != null ? <Stars value={item.rating()} small /> : null}
                     </button>
                   </li>
@@ -202,7 +202,7 @@ export default class UserCollectionsPage extends UserPage {
                   <button type="button" onclick={() => app.modal.show(ItemModal, { itemId: item.id() })}>
                     {cover(item.coverUrl(), item.collection()?.type()?.shape(), true)}
                     <span className="CurioItemCard-title">{item.displayTitle()}</span>
-                    {item.year() ? <span className="CurioItemCard-sub">{item.year()}</span> : null}
+                    {itemMeta(item)}
                   </button>
                 </li>
               ))}

@@ -13,10 +13,9 @@ import username from 'flarum/common/helpers/username';
 import humanTime from 'flarum/common/helpers/humanTime';
 import textContrastClass from 'flarum/common/helpers/textContrastClass';
 import { t, text, label, locale, types, loadTypes, collectionUrl } from '../util';
-import { optionLabel } from '../../common/labels';
 import { browseSections } from '../../common/ranking';
 import addToMyCollection from '../copyItem';
-import { collectionCard, cover, progressPill, listTabs } from './bits';
+import { collectionCard, cover, facetLabel, progressPill, listTabs } from './bits';
 import ItemModal from './ItemModal';
 import OwnersModal from './OwnersModal';
 import Stars from './Stars';
@@ -586,12 +585,6 @@ export default class BrowsePage extends Page {
     return used.length ? used : all;
   }
 
-  /** The type's first choice (a game's platform, a record's format) as the reader reads it. */
-  facet(item) {
-    const field = (item.collection()?.type()?.fields() || []).find((f) => f.kind === 'select');
-    return field && item.facet() ? optionLabel(field, item.facet(), locale()) : null;
-  }
-
   /**
    * Item cards in a row. Search results are grouped (Wlork, d/40107 #91): a
    * title several members have shows once, with how many. It opens the title's
@@ -615,7 +608,7 @@ export default class BrowsePage extends Page {
           const item = group[0];
           const members = new Set(group.map((i) => i.collection()?.user()?.id())).size;
           const user = item.collection()?.user();
-          const facet = group.length === 1 ? this.facet(item) : null;
+          const facet = group.length === 1 ? facetLabel(item) : null;
           const shown = group.find((i) => i.collection()?.user() === app.session.user) || item;
           const open = () => app.modal.show(ItemModal, { itemId: shown.id() });
           return (
