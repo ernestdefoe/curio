@@ -242,6 +242,9 @@ ernestdefoe-curio:
       new: Nouvelle collection
       empty: Aucune collection pour l'instant.
       empty_own: Commencez votre première collection et montrez ce que vous avez.
+      played_heading: Progression
+      played_empty_in_progress: Rien en cours pour le moment.
+      played_empty_completed: Rien de terminé pour l'instant.
       wishlist_heading: Liste de souhaits
     browse:
       tab_collectors: Top collectionneurs

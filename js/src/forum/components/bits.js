@@ -2,8 +2,10 @@ import app from 'flarum/forum/app';
 import Icon from 'flarum/common/components/Icon';
 import Link from 'flarum/common/components/Link';
 import Avatar from 'flarum/common/components/Avatar';
+import Button from 'flarum/common/components/Button';
+import Select from 'flarum/common/components/Select';
 import username from 'flarum/common/helpers/username';
-import { t, label, collectionUrl, CONDITIONS } from '../util';
+import { t, text, label, collectionUrl, CONDITIONS } from '../util';
 
 /** The type's badge; `linked` makes it lead to every collection of that type. */
 export function typeBadge(type, extra = '', linked = false) {
@@ -148,3 +150,32 @@ export const conditionText = (type, value) => {
 
 /** The condition as a small coloured word, or null. */
 export const conditionPill = (type, value) => (value ? <span className={'CurioCond CurioCond--' + value}>{conditionText(type, value)}</span> : null);
+
+/**
+ * A row of standard buttons switching between lists; `key` gives each one's
+ * translation key. Phones get one drop-down instead, so the choice stays on
+ * the heading's line (CSS picks which shows).
+ */
+export function listTabs(keys, current, choose, heading, key) {
+  return [
+    <div className="CurioListTabs" role="tablist">
+      {keys.map((k) => (
+        <Button
+          className={'Button Button--small' + (k === current ? ' Button--primary active' : '')}
+          role="tab"
+          aria-selected={k === current ? 'true' : 'false'}
+          onclick={() => choose(k)}
+        >
+          {t(key(k))}
+        </Button>
+      ))}
+    </div>,
+    <Select
+      aria-label={heading}
+      wrapperAttrs={{ className: 'CurioListTabs-select' }}
+      options={Object.fromEntries(keys.map((k) => [k, text(key(k))]))}
+      value={current}
+      onchange={choose}
+    />,
+  ];
+}

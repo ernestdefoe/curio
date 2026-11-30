@@ -2,6 +2,7 @@
 
 namespace Ernestdefoe\Curio\Search\Filter;
 
+use Ernestdefoe\Curio\Collection;
 use Flarum\Search\Database\DatabaseSearchState;
 use Flarum\Search\Filter\FilterInterface;
 use Flarum\Search\SearchState;
@@ -23,6 +24,11 @@ class ProgressFilter implements FilterInterface
     {
         /** @var DatabaseSearchState $state */
         $progress = $this->asString($value);
-        $state->getQuery()->where('curio_items.progress', $negate ? '!=' : '=', $progress);
+        // Only where the item's type tracks progress: a type switched off later keeps its items' old values.
+        $state->getQuery()->where('curio_items.progress', $negate ? '!=' : '=', $progress)
+            ->whereIn('curio_items.collection_id', Collection::query()
+                ->join('curio_types', 'curio_types.id', '=', 'curio_collections.type_id')
+                ->where('curio_types.progress', true)
+                ->select('curio_collections.id'));
     }
 }

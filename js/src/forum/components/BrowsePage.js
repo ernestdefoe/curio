@@ -9,7 +9,6 @@ import Placeholder from 'flarum/common/components/Placeholder';
 import Button from 'flarum/common/components/Button';
 import Link from 'flarum/common/components/Link';
 import Tooltip from 'flarum/common/components/Tooltip';
-import Select from 'flarum/common/components/Select';
 import username from 'flarum/common/helpers/username';
 import humanTime from 'flarum/common/helpers/humanTime';
 import textContrastClass from 'flarum/common/helpers/textContrastClass';
@@ -17,7 +16,7 @@ import { t, text, label, locale, types, loadTypes, collectionUrl } from '../util
 import { optionLabel } from '../../common/labels';
 import { browseSections } from '../../common/ranking';
 import addToMyCollection from '../copyItem';
-import { collectionCard, cover, progressPill } from './bits';
+import { collectionCard, cover, progressPill, listTabs } from './bits';
 import ItemModal from './ItemModal';
 import OwnersModal from './OwnersModal';
 import Stars from './Stars';
@@ -102,28 +101,7 @@ export default class BrowsePage extends Page {
 
   /** A row of standard buttons switching between lists. */
   tabs(keys, current, choose, heading) {
-    // Phones get one drop-down instead, so the choice stays on the heading's line (CSS picks which shows).
-    return [
-      <div className="CurioListTabs" role="tablist">
-        {keys.map((key) => (
-          <Button
-            className={'Button Button--small' + (key === current ? ' Button--primary active' : '')}
-            role="tab"
-            aria-selected={key === current ? 'true' : 'false'}
-            onclick={() => choose(key)}
-          >
-            {t('browse.tab_' + key)}
-          </Button>
-        ))}
-      </div>,
-      <Select
-        aria-label={heading}
-        wrapperAttrs={{ className: 'CurioListTabs-select' }}
-        options={Object.fromEntries(keys.map((key) => [key, text('browse.tab_' + key)]))}
-        value={current}
-        onchange={choose}
-      />,
-    ];
+    return listTabs(keys, current, choose, heading, (key) => 'browse.tab_' + key);
   }
 
   /** The chosen type's collections, biggest first. Without a type, the home lists load as they are drawn. */

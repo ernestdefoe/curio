@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class ItemSearcher extends AbstractSearcher
 {
-    /** Sorts where an empty value goes last either way ("Highest rated" ends with the unrated ones). */
-    private const NULLS_LAST = ['rating', 'year'];
+    /** Sorts where an empty value goes last either way ("Highest rated" ends with the unrated ones): sort => column. */
+    private const NULLS_LAST = ['rating' => 'rating', 'year' => 'year', 'progressChangedAt' => 'progress_changed_at'];
 
     /** @return Builder<Item> */
     public function getQuery(User $actor): Builder
@@ -28,8 +28,8 @@ class ItemSearcher extends AbstractSearcher
         $query = $state->getQuery();
 
         foreach (is_array($sort) && ! $sortIsDefault ? array_keys($sort) : [] as $field) {
-            if (in_array($field, self::NULLS_LAST, true)) {
-                $query->orderByRaw($query->getQuery()->getGrammar()->wrap('curio_items.'.$field).' is null');
+            if (isset(self::NULLS_LAST[$field])) {
+                $query->orderByRaw($query->getQuery()->getGrammar()->wrap('curio_items.'.self::NULLS_LAST[$field]).' is null');
             }
         }
 

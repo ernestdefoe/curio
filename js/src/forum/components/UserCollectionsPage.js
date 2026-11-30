@@ -4,21 +4,27 @@ import Button from 'flarum/common/components/Button';
 import Icon from 'flarum/common/components/Icon';
 import LoadingIndicator from 'flarum/common/components/LoadingIndicator';
 import Placeholder from 'flarum/common/components/Placeholder';
-import { t, collectionUrl } from '../util';
-import { collectionCard, cover } from './bits';
+import { t, text, collectionUrl } from '../util';
+import { collectionCard, cover, listTabs } from './bits';
+import Stars from './Stars';
 import GridSort from '../../common/gridSort';
 import CollectionEditModal from './CollectionEditModal';
 import ItemModal from './ItemModal';
 import useStyles from '../styles';
 import addToMyCollection from '../copyItem';
 
-/** Profile → Collections: what the member collects, their collections, their wishlist. */
+/** Profile → Collections: what the member collects, their collections, what they play(ed), their wishlist. */
+
+/** The progress lists, in the order of their buttons. */
+const PLAYED = ['in_progress', 'completed'];
 export default class UserCollectionsPage extends UserPage {
   oninit(vnode) {
     super.oninit(vnode);
     useStyles();
     this.collections = null;
     this.wanted = [];
+    this.played = {};
+    this.playedTab = PLAYED[0];
     this.arranging = false;
     this.sorter = new GridSort(
       () => this.collections,
@@ -47,6 +53,24 @@ export default class UserCollectionsPage extends UserPage {
         this.wanted = items;
         m.redraw();
       });
+
+    // In progress and completed, latest change first; only types that track progress (the filter sees to it).
+    this.played = {};
+    Promise.all(
+      PLAYED.map((progress) =>
+        app.store.find('curio-items', {
+          filter: { user: user.id(), status: 'owned', progress },
+          include: 'collection.type',
+          sort: '-progressChangedAt,-createdAt',
+          page: { limit: 24 },
+        })
+      )
+    ).then((lists) => {
+      PLAYED.forEach((progress, i) => (this.played[progress] = lists[i]));
+      // Start on the first list with something in it.
+      this.playedTab = PLAYED.find((progress) => this.played[progress].length) || PLAYED[0];
+      m.redraw();
+    });
   }
 
   content() {
@@ -131,6 +155,39 @@ export default class UserCollectionsPage extends UserPage {
         ) : (
           <Placeholder text={own ? t('profile.empty_own') : t('profile.empty')} />
         )}
+
+        {PLAYED.some((progress) => this.played[progress]?.length) ? (
+          <>
+            <div className="CurioSection-heading">
+              <h2>
+                <Icon name="fas fa-bars-progress" /> {t('profile.played_heading')}
+              </h2>
+              {listTabs(
+                PLAYED,
+                this.playedTab,
+                (key) => (this.playedTab = key),
+                text('profile.played_heading'),
+                (key) => 'progress.' + key
+              )}
+            </div>
+            {this.played[this.playedTab].length ? (
+              <ul className="CurioStrip">
+                {this.played[this.playedTab].map((item) => (
+                  <li key={item.id()}>
+                    <button type="button" onclick={() => app.modal.show(ItemModal, { itemId: item.id() })}>
+                      {cover(item.coverUrl(), item.collection()?.type()?.shape(), false)}
+                      <span className="CurioItemCard-title">{item.displayTitle()}</span>
+                      {item.facet() ? <span className="CurioStrip-facet">{item.facet()}</span> : null}
+                      {item.rating() != null ? <Stars value={item.rating()} small /> : null}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Placeholder text={t('profile.played_empty_' + this.playedTab)} />
+            )}
+          </>
+        ) : null}
 
         {this.wanted.length ? (
           <>
