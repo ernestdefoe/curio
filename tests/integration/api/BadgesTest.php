@@ -153,8 +153,9 @@ class BadgesTest extends TestCase
         $this->item($games, ['title' => 'Celeste']);
 
         $events = $this->app()->getContainer()->make(Dispatcher::class);
-        $this->assertFalse($events->hasListeners(ItemsChanged::class));
-        $this->assertFalse($events->hasListeners(CollectionCreated::class));
+        // The one listener left is Curio's own re-dispatch under the pre-rename event names (OldEventNames).
+        $this->assertCount(1, $events->getRawListeners()[ItemsChanged::class] ?? []);
+        $this->assertCount(1, $events->getRawListeners()[CollectionCreated::class] ?? []);
         $this->assertFalse($this->app()->getContainer()->bound(MetricManager::class));
         $this->assertFalse(class_exists(EvaluateBadges::class, false), 'the listener class was never loaded');
     }
