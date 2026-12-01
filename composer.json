@@ -27,7 +27,7 @@
                 "backgroundColor": "#5b3fd1",
                 "color": "#ffffff"
             },
-            "optional-dependencies": ["fof/badges"]
+            "optional-dependencies": ["fof/badges", "ernestdefoe/marquee"]
         }
     },
     "minimum-stability": "beta",
