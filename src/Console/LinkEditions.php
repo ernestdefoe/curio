@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Curio\Console;
+namespace ErnestDefoe\Curio\Console;
 
-use Ernestdefoe\Curio\Lookup\GameBases;
-use Ernestdefoe\Curio\Work;
+use ErnestDefoe\Curio\Lookup\GameBases;
+use ErnestDefoe\Curio\Work;
 use Flarum\Console\AbstractCommand;
 
 /**

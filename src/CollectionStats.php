@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Curio;
+namespace ErnestDefoe\Curio;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Api\OverviewController;
-use Ernestdefoe\Curio\Event\ItemsChanged;
+use ErnestDefoe\Curio\Api\OverviewController;
+use ErnestDefoe\Curio\Event\ItemsChanged;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Contracts\Events\Dispatcher;
 

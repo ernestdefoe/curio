@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Curio\Api;
+namespace ErnestDefoe\Curio\Api;
 
-use Ernestdefoe\Curio\Translation\WorkTexts;
-use Ernestdefoe\Curio\Work;
-use Ernestdefoe\Curio\WorkText;
+use ErnestDefoe\Curio\Translation\WorkTexts;
+use ErnestDefoe\Curio\Work;
+use ErnestDefoe\Curio\WorkText;
 use Flarum\Locale\TranslatorInterface;
 
 /**

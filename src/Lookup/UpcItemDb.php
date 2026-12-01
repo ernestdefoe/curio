@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
-use Ernestdefoe\Curio\Settings;
+use ErnestDefoe\Curio\Settings;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Contracts\Cache\Repository as Cache;
 

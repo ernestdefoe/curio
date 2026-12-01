@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Curio\Search\Filter;
+namespace ErnestDefoe\Curio\Search\Filter;
 
-use Ernestdefoe\Curio\Collection;
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\Type;
 use Flarum\Search\Database\DatabaseSearchState;
 use Flarum\Search\Filter\FilterInterface;
 use Flarum\Search\SearchState;

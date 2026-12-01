@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Listener;
+namespace ErnestDefoe\Curio\Listener;
 
-use Ernestdefoe\Curio\Item;
+use ErnestDefoe\Curio\Item;
 use Flarum\Discussion\Event\Started;
 
 /** The item remembers the discussion it was shown off in (the first one wins). */

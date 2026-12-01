@@ -1,14 +1,14 @@
 <?php
 
-namespace Ernestdefoe\Curio\Job;
+namespace ErnestDefoe\Curio\Job;
 
-use Ernestdefoe\Curio\Collection;
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Notification\FollowedBlueprint;
-use Ernestdefoe\Curio\Notification\NewItemsBlueprint;
-use Ernestdefoe\Curio\Notification\ProgressChangedBlueprint;
-use Ernestdefoe\Curio\Notification\RatingChangedBlueprint;
-use Ernestdefoe\Curio\Notification\WishlistAddedBlueprint;
+use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Notification\FollowedBlueprint;
+use ErnestDefoe\Curio\Notification\NewItemsBlueprint;
+use ErnestDefoe\Curio\Notification\ProgressChangedBlueprint;
+use ErnestDefoe\Curio\Notification\RatingChangedBlueprint;
+use ErnestDefoe\Curio\Notification\WishlistAddedBlueprint;
 use Flarum\Notification\Notification;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\Queue\AbstractJob;

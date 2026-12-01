@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup\Sources;
+namespace ErnestDefoe\Curio\Lookup\Sources;
 
-use Ernestdefoe\Curio\Lookup\Http;
-use Ernestdefoe\Curio\Lookup\LookupException;
-use Ernestdefoe\Curio\Lookup\Source;
+use ErnestDefoe\Curio\Lookup\Http;
+use ErnestDefoe\Curio\Lookup\LookupException;
+use ErnestDefoe\Curio\Lookup\Source;
 
 /**
  * Albums from Deezer: no key. Deezer answers errors with HTTP 200 and an

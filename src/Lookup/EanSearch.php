@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
-use Ernestdefoe\Curio\Settings;
+use ErnestDefoe\Curio\Settings;
 
 /**
  * Product names from EAN-Search.org (paid; about 1.3 billion barcodes, plans

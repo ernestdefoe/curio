@@ -1,16 +1,16 @@
 <?php
 
-namespace Ernestdefoe\Curio\Api;
+namespace ErnestDefoe\Curio\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Collection;
-use Ernestdefoe\Curio\CollectionStats;
-use Ernestdefoe\Curio\Import\Exporter;
-use Ernestdefoe\Curio\Import\Importer;
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Lookup\WorkPruner;
-use Ernestdefoe\Curio\Storage\Images;
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\CollectionStats;
+use ErnestDefoe\Curio\Import\Exporter;
+use ErnestDefoe\Curio\Import\Importer;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Lookup\WorkPruner;
+use ErnestDefoe\Curio\Storage\Images;
+use ErnestDefoe\Curio\Type;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\AbstractDatabaseResource;

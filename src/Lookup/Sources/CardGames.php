@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup\Sources;
+namespace ErnestDefoe\Curio\Lookup\Sources;
 
-use Ernestdefoe\Curio\Lookup\CardLanguages;
-use Ernestdefoe\Curio\Lookup\LookupException;
-use Ernestdefoe\Curio\Lookup\Paged;
-use Ernestdefoe\Curio\Lookup\Source;
+use ErnestDefoe\Curio\Lookup\CardLanguages;
+use ErnestDefoe\Curio\Lookup\LookupException;
+use ErnestDefoe\Curio\Lookup\Paged;
+use ErnestDefoe\Curio\Lookup\Source;
 
 /**
  * Pokémon, Magic and Yu-Gi-Oh! at once, for a type that holds all three:

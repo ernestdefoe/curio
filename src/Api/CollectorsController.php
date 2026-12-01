@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Curio\Api;
+namespace ErnestDefoe\Curio\Api;
 
-use Ernestdefoe\Curio\Collection;
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\Type;
 use Flarum\Http\RequestUtil;
 use Flarum\Http\SlugManager;
 use Flarum\User\User;

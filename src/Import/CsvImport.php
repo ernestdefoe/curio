@@ -1,13 +1,13 @@
 <?php
 
-namespace Ernestdefoe\Curio\Import;
+namespace ErnestDefoe\Curio\Import;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Api\ItemResource;
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Lookup\Barcode;
-use Ernestdefoe\Curio\Lookup\BarcodeLookup;
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Api\ItemResource;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Lookup\Barcode;
+use ErnestDefoe\Curio\Lookup\BarcodeLookup;
+use ErnestDefoe\Curio\Type;
 use Throwable;
 
 /**

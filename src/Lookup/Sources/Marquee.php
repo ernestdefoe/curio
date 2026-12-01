@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup\Sources;
+namespace ErnestDefoe\Curio\Lookup\Sources;
 
 use Closure;
-use Ernestdefoe\Curio\Lookup\LookupException;
-use Ernestdefoe\Curio\Lookup\Source;
+use ErnestDefoe\Curio\Lookup\LookupException;
+use ErnestDefoe\Curio\Lookup\Source;
 use Throwable;
 
 /**

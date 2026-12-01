@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Event;
+namespace ErnestDefoe\Curio\Event;
 
-use Ernestdefoe\Curio\Collection;
+use ErnestDefoe\Curio\Collection;
 
 /** A member made a collection (on the forum or by an import). */
 class CollectionCreated

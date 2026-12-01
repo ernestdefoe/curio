@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Api;
+namespace ErnestDefoe\Curio\Api;
 
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;

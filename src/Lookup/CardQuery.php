@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
 /**
  * What a card search asks for: "Goomy 195/264", "Goomy fst 195",

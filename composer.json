@@ -34,12 +34,13 @@
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Curio\\": "src/"
-        }
+            "ErnestDefoe\\Curio\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Curio\\Tests\\": "tests/"
+            "ErnestDefoe\\Curio\\Tests\\": "tests/"
         }
     },
     "require-dev": {

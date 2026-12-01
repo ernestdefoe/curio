@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Curio\Access;
+namespace ErnestDefoe\Curio\Access;
 
-use Ernestdefoe\Curio\Collection;
-use Ernestdefoe\Curio\Item;
+use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\Item;
 use Flarum\User\Access\AbstractPolicy;
 use Flarum\User\User;
 

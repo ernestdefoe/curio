@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
 /**
  * A source with more answers than fit on one page (a name printed on

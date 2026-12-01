@@ -1,15 +1,15 @@
 <?php
 
-namespace Ernestdefoe\Curio\Api;
+namespace ErnestDefoe\Curio\Api;
 
-use Ernestdefoe\Curio\Lookup\Barcode;
-use Ernestdefoe\Curio\Lookup\BarcodeLookup;
-use Ernestdefoe\Curio\Lookup\CardLanguages;
-use Ernestdefoe\Curio\Lookup\LookupException;
-use Ernestdefoe\Curio\Lookup\Paged;
-use Ernestdefoe\Curio\Lookup\Sources;
-use Ernestdefoe\Curio\Lookup\WorkResolver;
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Lookup\Barcode;
+use ErnestDefoe\Curio\Lookup\BarcodeLookup;
+use ErnestDefoe\Curio\Lookup\CardLanguages;
+use ErnestDefoe\Curio\Lookup\LookupException;
+use ErnestDefoe\Curio\Lookup\Paged;
+use ErnestDefoe\Curio\Lookup\Sources;
+use ErnestDefoe\Curio\Lookup\WorkResolver;
+use ErnestDefoe\Curio\Type;
 use Flarum\Http\RequestUtil;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Support\Arr;

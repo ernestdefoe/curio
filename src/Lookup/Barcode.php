@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
 /** Barcode arithmetic: EAN-13, UPC-A, EAN-8, UPC-E and ISBN-10, by check digit. */
 final class Barcode

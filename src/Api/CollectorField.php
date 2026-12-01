@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Curio\Api;
+namespace ErnestDefoe\Curio\Api;
 
 use Closure;
-use Ernestdefoe\Curio\Settings;
+use ErnestDefoe\Curio\Settings;
 use Flarum\Api\Context;
 use Flarum\Api\Schema;
 use Flarum\Settings\SettingsRepositoryInterface;

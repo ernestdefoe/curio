@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Search\Filter;
+namespace ErnestDefoe\Curio\Search\Filter;
 
 use Flarum\Search\Database\DatabaseSearchState;
 use Flarum\Search\Filter\FilterInterface;

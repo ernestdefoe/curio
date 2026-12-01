@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Curio\Tests\integration\api;
+namespace ErnestDefoe\Curio\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Badges\EvaluateBadges;
-use Ernestdefoe\Curio\Event\CollectionCreated;
-use Ernestdefoe\Curio\Event\ItemsChanged;
+use ErnestDefoe\Curio\Badges\EvaluateBadges;
+use ErnestDefoe\Curio\Event\CollectionCreated;
+use ErnestDefoe\Curio\Event\ItemsChanged;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Flarum\User\User;

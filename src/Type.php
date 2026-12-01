@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio;
+namespace ErnestDefoe\Curio;
 
 use Carbon\Carbon;
 use Flarum\Database\AbstractModel;

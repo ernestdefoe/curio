@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup\Sources;
+namespace ErnestDefoe\Curio\Lookup\Sources;
 
-use Ernestdefoe\Curio\Lookup\Http;
-use Ernestdefoe\Curio\Lookup\LookupException;
-use Ernestdefoe\Curio\Lookup\Source;
+use ErnestDefoe\Curio\Lookup\Http;
+use ErnestDefoe\Curio\Lookup\LookupException;
+use ErnestDefoe\Curio\Lookup\Source;
 
 /** Books from Open Library: no key. A book is a work (all its editions). */
 class OpenLibrary implements Source

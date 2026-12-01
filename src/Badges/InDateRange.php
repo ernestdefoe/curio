@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Badges;
+namespace ErnestDefoe\Curio\Badges;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;

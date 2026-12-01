@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Curio\Import;
+namespace ErnestDefoe\Curio\Import;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Collection;
-use Ernestdefoe\Curio\CollectionStats;
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Job\NotifyFollowers;
+use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\CollectionStats;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Job\NotifyFollowers;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\User\User;

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Access;
+namespace ErnestDefoe\Curio\Access;
 
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Type;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\Builder;
 

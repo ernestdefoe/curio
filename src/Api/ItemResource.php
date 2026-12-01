@@ -1,20 +1,20 @@
 <?php
 
-namespace Ernestdefoe\Curio\Api;
+namespace ErnestDefoe\Curio\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Collection;
-use Ernestdefoe\Curio\CollectionStats;
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Job\NotifyFollowers;
-use Ernestdefoe\Curio\Job\NotifyWishlists;
-use Ernestdefoe\Curio\Lookup\Barcode;
-use Ernestdefoe\Curio\Lookup\BarcodeLookup;
-use Ernestdefoe\Curio\Lookup\WorkPruner;
-use Ernestdefoe\Curio\Storage\Images;
-use Ernestdefoe\Curio\Storage\PhotoValidator;
-use Ernestdefoe\Curio\Translation\WorkTexts;
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\CollectionStats;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Job\NotifyFollowers;
+use ErnestDefoe\Curio\Job\NotifyWishlists;
+use ErnestDefoe\Curio\Lookup\Barcode;
+use ErnestDefoe\Curio\Lookup\BarcodeLookup;
+use ErnestDefoe\Curio\Lookup\WorkPruner;
+use ErnestDefoe\Curio\Storage\Images;
+use ErnestDefoe\Curio\Storage\PhotoValidator;
+use ErnestDefoe\Curio\Translation\WorkTexts;
+use ErnestDefoe\Curio\Type;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\AbstractDatabaseResource;

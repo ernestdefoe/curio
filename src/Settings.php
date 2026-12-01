@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio;
+namespace ErnestDefoe\Curio;
 
 final class Settings
 {

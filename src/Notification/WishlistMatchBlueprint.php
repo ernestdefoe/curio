@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Notification;
+namespace ErnestDefoe\Curio\Notification;
 
-use Ernestdefoe\Curio\Item;
+use ErnestDefoe\Curio\Item;
 use Flarum\Database\AbstractModel;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Notification\AlertableInterface;

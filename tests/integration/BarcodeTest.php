@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Tests\integration;
+namespace ErnestDefoe\Curio\Tests\integration;
 
-use Ernestdefoe\Curio\Lookup\Barcode;
+use ErnestDefoe\Curio\Lookup\Barcode;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;

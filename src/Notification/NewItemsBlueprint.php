@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Notification;
+namespace ErnestDefoe\Curio\Notification;
 
 /** A collection you follow has new things (owned or to trade). */
 class NewItemsBlueprint extends FollowedBlueprint

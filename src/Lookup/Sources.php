@@ -1,17 +1,17 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
-use Ernestdefoe\Curio\Lookup\Sources\CardGames;
-use Ernestdefoe\Curio\Lookup\Sources\Deezer;
-use Ernestdefoe\Curio\Lookup\Sources\Igdb;
-use Ernestdefoe\Curio\Lookup\Sources\Marquee;
-use Ernestdefoe\Curio\Lookup\Sources\MusicBrainz;
-use Ernestdefoe\Curio\Lookup\Sources\OpenLibrary;
-use Ernestdefoe\Curio\Lookup\Sources\Scryfall;
-use Ernestdefoe\Curio\Lookup\Sources\TcgDex;
-use Ernestdefoe\Curio\Lookup\Sources\YgoProDeck;
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Lookup\Sources\CardGames;
+use ErnestDefoe\Curio\Lookup\Sources\Deezer;
+use ErnestDefoe\Curio\Lookup\Sources\Igdb;
+use ErnestDefoe\Curio\Lookup\Sources\Marquee;
+use ErnestDefoe\Curio\Lookup\Sources\MusicBrainz;
+use ErnestDefoe\Curio\Lookup\Sources\OpenLibrary;
+use ErnestDefoe\Curio\Lookup\Sources\Scryfall;
+use ErnestDefoe\Curio\Lookup\Sources\TcgDex;
+use ErnestDefoe\Curio\Lookup\Sources\YgoProDeck;
+use ErnestDefoe\Curio\Type;
 use Flarum\Extension\ExtensionManager;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\ConnectionInterface;

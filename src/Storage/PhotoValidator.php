@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Storage;
+namespace ErnestDefoe\Curio\Storage;
 
-use Ernestdefoe\Curio\Settings;
+use ErnestDefoe\Curio\Settings;
 use Flarum\Foundation\AbstractImageValidator;
 use Flarum\Settings\SettingsRepositoryInterface;
 

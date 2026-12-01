@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Curio\Tests\integration;
+namespace ErnestDefoe\Curio\Tests\integration;
 
-use Ernestdefoe\Curio\Lookup\Budget;
-use Ernestdefoe\Curio\Lookup\Ebay;
-use Ernestdefoe\Curio\Lookup\Http;
+use ErnestDefoe\Curio\Lookup\Budget;
+use ErnestDefoe\Curio\Lookup\Ebay;
+use ErnestDefoe\Curio\Lookup\Http;
 use Flarum\Http\UrlGenerator;
 use Flarum\Settings\SettingsRepositoryInterface;
 use GuzzleHttp\Client;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
 /**
  * A card source with printings in several languages: the look-up's "Card

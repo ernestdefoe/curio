@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Notification;
+namespace ErnestDefoe\Curio\Notification;
 
 /** An item in a collection you follow was started or finished. */
 class ProgressChangedBlueprint extends FollowedBlueprint

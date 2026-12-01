@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Storage;
+namespace ErnestDefoe\Curio\Storage;
 
 use Illuminate\Contracts\Filesystem\Cloud;
 use Illuminate\Contracts\Filesystem\Factory;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Storage;
+namespace ErnestDefoe\Curio\Storage;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;

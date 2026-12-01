@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Event;
+namespace ErnestDefoe\Curio\Event;
 
-use Ernestdefoe\Curio\Collection;
+use ErnestDefoe\Curio\Collection;
 
 /** The number of items a collection holds (not counting its wishlist) went up or down. */
 class ItemsChanged

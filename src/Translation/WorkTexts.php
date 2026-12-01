@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Curio\Translation;
+namespace ErnestDefoe\Curio\Translation;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Lookup\LookupException;
-use Ernestdefoe\Curio\Work;
-use Ernestdefoe\Curio\WorkText;
+use ErnestDefoe\Curio\Lookup\LookupException;
+use ErnestDefoe\Curio\Work;
+use ErnestDefoe\Curio\WorkText;
 use Flarum\Locale\LocaleManager;
 use Psr\Log\LoggerInterface;
 

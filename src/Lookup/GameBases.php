@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
-use Ernestdefoe\Curio\Lookup\Sources\Igdb;
+use ErnestDefoe\Curio\Lookup\Sources\Igdb;
 use Flarum\Extension\ExtensionManager;
 use Illuminate\Contracts\Container\Container;
 use Throwable;

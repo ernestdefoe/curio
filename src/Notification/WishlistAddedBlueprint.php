@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Notification;
+namespace ErnestDefoe\Curio\Notification;
 
 /** Something went on the wishlist of a collection you follow (only sent to followers who may see that wishlist). */
 class WishlistAddedBlueprint extends FollowedBlueprint

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Curio;
+namespace ErnestDefoe\Curio;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Api\OverviewController;
-use Ernestdefoe\Curio\Event\CollectionCreated;
+use ErnestDefoe\Curio\Api\OverviewController;
+use ErnestDefoe\Curio\Event\CollectionCreated;
 use Flarum\Database\AbstractModel;
 use Flarum\Database\ScopeVisibilityTrait;
 use Flarum\User\User;

@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Curio\Job;
+namespace ErnestDefoe\Curio\Job;
 
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Notification\WishlistMatchBlueprint;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Notification\WishlistMatchBlueprint;
 use Flarum\Notification\NotificationSyncer;
 use Flarum\Queue\AbstractJob;
 use Flarum\User\User;

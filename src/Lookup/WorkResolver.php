@@ -1,14 +1,14 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Storage\Images;
-use Ernestdefoe\Curio\Storage\RemoteImage;
-use Ernestdefoe\Curio\Translation\WorkTexts;
-use Ernestdefoe\Curio\Type;
-use Ernestdefoe\Curio\Work;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Storage\Images;
+use ErnestDefoe\Curio\Storage\RemoteImage;
+use ErnestDefoe\Curio\Translation\WorkTexts;
+use ErnestDefoe\Curio\Type;
+use ErnestDefoe\Curio\Work;
 use Illuminate\Database\QueryException;
 use Psr\Log\LoggerInterface;
 use Throwable;

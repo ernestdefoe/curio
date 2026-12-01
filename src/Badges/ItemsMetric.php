@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Curio\Badges;
+namespace ErnestDefoe\Curio\Badges;
 
-use Ernestdefoe\Curio\Event\ItemsChanged;
-use Ernestdefoe\Curio\Item;
+use ErnestDefoe\Curio\Event\ItemsChanged;
+use ErnestDefoe\Curio\Item;
 use Flarum\User\User;
 use FoF\Badges\Trigger\MetricInterface;
 

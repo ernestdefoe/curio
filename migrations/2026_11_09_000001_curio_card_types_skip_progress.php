@@ -1,6 +1,6 @@
 <?php
 
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Type;
 use Illuminate\Database\Schema\Builder;
 
 // Cards are never started or completed: card types stop tracking progress.

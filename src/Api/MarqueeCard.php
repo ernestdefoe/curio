@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Curio\Api;
+namespace ErnestDefoe\Curio\Api;
 
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Lookup\Sources\Igdb;
-use Ernestdefoe\Curio\Work;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Lookup\Sources\Igdb;
+use ErnestDefoe\Curio\Work;
 use Flarum\User\User;
 
 /**

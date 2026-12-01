@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Translation;
+namespace ErnestDefoe\Curio\Translation;
 
-use Ernestdefoe\Curio\Lookup\Http;
+use ErnestDefoe\Curio\Lookup\Http;
 
 /**
  * Wikidata and Wikipedia, no key: the item that holds an id another database

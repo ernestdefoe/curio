@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Badges;
+namespace ErnestDefoe\Curio\Badges;
 
 use Flarum\Foundation\AbstractServiceProvider;
 use FoF\Badges\Trigger\MetricManager;

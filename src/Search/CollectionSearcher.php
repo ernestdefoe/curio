@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Search;
+namespace ErnestDefoe\Curio\Search;
 
-use Ernestdefoe\Curio\Collection;
+use ErnestDefoe\Curio\Collection;
 use Flarum\Search\Database\AbstractSearcher;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\Builder;

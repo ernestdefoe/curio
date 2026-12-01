@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Console;
+namespace ErnestDefoe\Curio\Console;
 
-use Ernestdefoe\Curio\Lookup\WorkPruner;
+use ErnestDefoe\Curio\Lookup\WorkPruner;
 use Flarum\Console\AbstractCommand;
 
 /**

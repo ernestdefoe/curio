@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Curio\Import;
+namespace ErnestDefoe\Curio\Import;
 
-use Ernestdefoe\Curio\Collection;
-use Ernestdefoe\Curio\Item;
+use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\Item;
 use Flarum\Settings\SettingsRepositoryInterface;
 
 /** A collection as a spreadsheet, in the columns CsvImport reads back. */

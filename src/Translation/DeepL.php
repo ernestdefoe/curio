@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Translation;
+namespace ErnestDefoe\Curio\Translation;
 
-use Ernestdefoe\Curio\Settings;
+use ErnestDefoe\Curio\Settings;
 use Flarum\Settings\SettingsRepositoryInterface;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;

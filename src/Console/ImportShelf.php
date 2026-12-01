@@ -1,15 +1,15 @@
 <?php
 
-namespace Ernestdefoe\Curio\Console;
+namespace ErnestDefoe\Curio\Console;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Collection;
-use Ernestdefoe\Curio\CollectionStats;
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Lookup\LookupException;
-use Ernestdefoe\Curio\Lookup\WorkResolver;
-use Ernestdefoe\Curio\Translation\WorkTexts;
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\CollectionStats;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Lookup\LookupException;
+use ErnestDefoe\Curio\Lookup\WorkResolver;
+use ErnestDefoe\Curio\Translation\WorkTexts;
+use ErnestDefoe\Curio\Type;
 use Flarum\Console\AbstractCommand;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Database\ConnectionInterface;

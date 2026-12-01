@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
-use Ernestdefoe\Curio\Settings;
+use ErnestDefoe\Curio\Settings;
 
 /**
  * Product names from barcodelookup.com (paid; plans from $99 a month for

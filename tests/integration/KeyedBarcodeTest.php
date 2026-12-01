@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Curio\Tests\integration;
+namespace ErnestDefoe\Curio\Tests\integration;
 
-use Ernestdefoe\Curio\Lookup\BarcodeLookupCom;
-use Ernestdefoe\Curio\Lookup\Budget;
-use Ernestdefoe\Curio\Lookup\EanSearch;
-use Ernestdefoe\Curio\Lookup\Http;
-use Ernestdefoe\Curio\Lookup\KeyedBarcodeSource;
+use ErnestDefoe\Curio\Lookup\BarcodeLookupCom;
+use ErnestDefoe\Curio\Lookup\Budget;
+use ErnestDefoe\Curio\Lookup\EanSearch;
+use ErnestDefoe\Curio\Lookup\Http;
+use ErnestDefoe\Curio\Lookup\KeyedBarcodeSource;
 use Flarum\Http\UrlGenerator;
 use Flarum\Settings\SettingsRepositoryInterface;
 use GuzzleHttp\Client;

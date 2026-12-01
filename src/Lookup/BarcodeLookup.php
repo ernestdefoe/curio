@@ -1,14 +1,14 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Lookup\Sources\Deezer;
-use Ernestdefoe\Curio\Lookup\Sources\MusicBrainz;
-use Ernestdefoe\Curio\Lookup\Sources\OpenLibrary;
-use Ernestdefoe\Curio\Settings;
-use Ernestdefoe\Curio\Storage\Images;
-use Ernestdefoe\Curio\Type;
+use ErnestDefoe\Curio\Lookup\Sources\Deezer;
+use ErnestDefoe\Curio\Lookup\Sources\MusicBrainz;
+use ErnestDefoe\Curio\Lookup\Sources\OpenLibrary;
+use ErnestDefoe\Curio\Settings;
+use ErnestDefoe\Curio\Storage\Images;
+use ErnestDefoe\Curio\Type;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Database\ConnectionInterface;
 

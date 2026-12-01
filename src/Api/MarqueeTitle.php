@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Curio\Api;
+namespace ErnestDefoe\Curio\Api;
 
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Settings;
-use Ernestdefoe\Curio\Work;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Settings;
+use ErnestDefoe\Curio\Work;
 use Flarum\Discussion\Discussion;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Settings\SettingsRepositoryInterface;

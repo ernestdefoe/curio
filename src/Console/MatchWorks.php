@@ -1,16 +1,16 @@
 <?php
 
-namespace Ernestdefoe\Curio\Console;
+namespace ErnestDefoe\Curio\Console;
 
-use Ernestdefoe\Curio\Collection;
-use Ernestdefoe\Curio\CollectionStats;
-use Ernestdefoe\Curio\Item;
-use Ernestdefoe\Curio\Job\NotifyWishlists;
-use Ernestdefoe\Curio\Lookup\BarcodeLookup;
-use Ernestdefoe\Curio\Lookup\LookupException;
-use Ernestdefoe\Curio\Lookup\Sources;
-use Ernestdefoe\Curio\Lookup\WorkResolver;
-use Ernestdefoe\Curio\Work;
+use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\CollectionStats;
+use ErnestDefoe\Curio\Item;
+use ErnestDefoe\Curio\Job\NotifyWishlists;
+use ErnestDefoe\Curio\Lookup\BarcodeLookup;
+use ErnestDefoe\Curio\Lookup\LookupException;
+use ErnestDefoe\Curio\Lookup\Sources;
+use ErnestDefoe\Curio\Lookup\WorkResolver;
+use ErnestDefoe\Curio\Work;
 use Flarum\Console\AbstractCommand;
 use Illuminate\Contracts\Queue\Queue;
 use Symfony\Component\Console\Input\InputOption;

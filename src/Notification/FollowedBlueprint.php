@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Curio\Notification;
+namespace ErnestDefoe\Curio\Notification;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Collection;
+use ErnestDefoe\Curio\Collection;
 use Flarum\Database\AbstractModel;
 use Flarum\Locale\TranslatorInterface;
 use Flarum\Notification\AlertableInterface;

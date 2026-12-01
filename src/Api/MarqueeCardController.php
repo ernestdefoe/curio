@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Curio\Api;
+namespace ErnestDefoe\Curio\Api;
 
 use Flarum\Http\RequestUtil;
 use Illuminate\Support\Arr;

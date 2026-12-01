@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup;
+namespace ErnestDefoe\Curio\Lookup;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Storage\Images;
-use Ernestdefoe\Curio\Work;
-use Ernestdefoe\Curio\WorkText;
+use ErnestDefoe\Curio\Storage\Images;
+use ErnestDefoe\Curio\Work;
+use ErnestDefoe\Curio\WorkText;
 
 /**
  * Deletes works no item uses any more, with their cover, their texts and the

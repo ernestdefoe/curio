@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Curio\Tests\integration\api;
+namespace ErnestDefoe\Curio\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Curio\Lookup\BarcodeLookup;
-use Ernestdefoe\Curio\Lookup\UpcItemDb;
+use ErnestDefoe\Curio\Lookup\BarcodeLookup;
+use ErnestDefoe\Curio\Lookup\UpcItemDb;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
 use Flarum\User\User;
@@ -417,7 +417,7 @@ class CurioTest extends TestCase
     public function unknown_barcodes_cannot_spend_the_forums_allowance(): void
     {
         $container = $this->app()->getContainer();
-        $fake = new class($container->make(\Ernestdefoe\Curio\Lookup\Http::class), $container->make(\Flarum\Settings\SettingsRepositoryInterface::class), $container->make(\Illuminate\Contracts\Cache\Repository::class)) extends UpcItemDb {
+        $fake = new class($container->make(\ErnestDefoe\Curio\Lookup\Http::class), $container->make(\Flarum\Settings\SettingsRepositoryInterface::class), $container->make(\Illuminate\Contracts\Cache\Repository::class)) extends UpcItemDb {
             public int $asked = 0;
 
             protected function ask(string $ean, string $key): ?string
@@ -428,7 +428,7 @@ class CurioTest extends TestCase
             }
         };
         $container->instance(UpcItemDb::class, $fake);
-        $container->instance(\Ernestdefoe\Curio\Lookup\Icecat::class, new class($container->make(\Ernestdefoe\Curio\Lookup\Http::class), $container->make(\Ernestdefoe\Curio\Lookup\Budget::class), $container->make(\Illuminate\Contracts\Cache\Repository::class)) extends \Ernestdefoe\Curio\Lookup\Icecat {
+        $container->instance(\ErnestDefoe\Curio\Lookup\Icecat::class, new class($container->make(\ErnestDefoe\Curio\Lookup\Http::class), $container->make(\ErnestDefoe\Curio\Lookup\Budget::class), $container->make(\Illuminate\Contracts\Cache\Repository::class)) extends \ErnestDefoe\Curio\Lookup\Icecat {
             protected function ask(string $ean): ?array
             {
                 return null;
@@ -450,7 +450,7 @@ class CurioTest extends TestCase
         for ($i = 0, $made = 0; $made < 26; $i++) {
             for ($check = 0; $check < 10; $check++) {
                 $code = sprintf('7%010d%d', 4242000 + $i, $check);
-                if (\Ernestdefoe\Curio\Lookup\Barcode::normalise($code)) {
+                if (\ErnestDefoe\Curio\Lookup\Barcode::normalise($code)) {
                     $lookup($code);
                     $made++;
                     break;
@@ -780,7 +780,7 @@ class CurioTest extends TestCase
     private function fakeIgdb(): object
     {
         $container = $this->app()->getContainer();
-        $fake = new class($container->make(\Illuminate\Contracts\Cache\Repository::class), $container->make(\Flarum\Http\UrlGenerator::class)) extends \Ernestdefoe\Curio\Lookup\Http {
+        $fake = new class($container->make(\Illuminate\Contracts\Cache\Repository::class), $container->make(\Flarum\Http\UrlGenerator::class)) extends \ErnestDefoe\Curio\Lookup\Http {
             public array $calls = [];
 
             public function post(string $service, string $url, array $query = [], array $headers = [], ?string $body = null, float $timeout = 6): array
@@ -802,7 +802,7 @@ class CurioTest extends TestCase
                 return str_contains((string) $body, 'search') ? [['id' => 1, 'name' => 'Metroid Dread Demo'], $game] : [$game];
             }
         };
-        $container->instance(\Ernestdefoe\Curio\Lookup\Http::class, $fake);
+        $container->instance(\ErnestDefoe\Curio\Lookup\Http::class, $fake);
 
         return $fake;
     }
@@ -876,7 +876,7 @@ class CurioTest extends TestCase
         $this->put('ernestdefoe-curio.igdb_client_id', 'client');
         $this->put('ernestdefoe-curio.igdb_client_secret', 'secret');
         $container = $this->app()->getContainer();
-        $fake = new class($container->make(\Illuminate\Contracts\Cache\Repository::class), $container->make(\Flarum\Http\UrlGenerator::class)) extends \Ernestdefoe\Curio\Lookup\Http {
+        $fake = new class($container->make(\Illuminate\Contracts\Cache\Repository::class), $container->make(\Flarum\Http\UrlGenerator::class)) extends \ErnestDefoe\Curio\Lookup\Http {
             public array $bodies = [];
 
             public function post(string $service, string $url, array $query = [], array $headers = [], ?string $body = null, float $timeout = 6): array
@@ -892,7 +892,7 @@ class CurioTest extends TestCase
                     : [['id' => 3, 'name' => 'Going Under', 'game_type' => 0, 'total_rating_count' => 27], ['id' => 2, 'name' => 'Go Go Muffin', 'game_type' => 0]];
             }
         };
-        $container->instance(\Ernestdefoe\Curio\Lookup\Http::class, $fake);
+        $container->instance(\ErnestDefoe\Curio\Lookup\Http::class, $fake);
 
         $results = $this->json($this->send($this->request('POST', '/api/curio/lookup', [
             'authenticatedAs' => 3,
@@ -911,11 +911,11 @@ class CurioTest extends TestCase
         $this->put('ernestdefoe-curio.igdb_client_id', 'client');
         $this->put('ernestdefoe-curio.igdb_client_secret', 'secret');
         $this->fakeIgdb();
-        $igdb = $this->app()->getContainer()->make(\Ernestdefoe\Curio\Lookup\Http::class);
-        $fake = new class($igdb) extends \Ernestdefoe\Curio\Lookup\Http {
+        $igdb = $this->app()->getContainer()->make(\ErnestDefoe\Curio\Lookup\Http::class);
+        $fake = new class($igdb) extends \ErnestDefoe\Curio\Lookup\Http {
             public array $asked = [];
 
-            public function __construct(private \Ernestdefoe\Curio\Lookup\Http $igdb)
+            public function __construct(private \ErnestDefoe\Curio\Lookup\Http $igdb)
             {
             }
 
@@ -927,7 +927,7 @@ class CurioTest extends TestCase
                     return ['data' => ['GeneralInfo' => ['ProductName' => 'Metroid Dread', 'Title' => 'Nintendo Metroid Dread Standard Multilingue Nintendo Switch']]];
                 }
                 if ($service === 'icecat') {
-                    throw new \Ernestdefoe\Curio\Lookup\LookupException('icecat request failed (403)');
+                    throw new \ErnestDefoe\Curio\Lookup\LookupException('icecat request failed (403)');
                 }
 
                 return ['code' => 'OK', 'items' => []];
@@ -938,7 +938,7 @@ class CurioTest extends TestCase
                 return $this->igdb->post($service, $url, $query, $headers, $body, $timeout);
             }
         };
-        $this->app()->getContainer()->instance(\Ernestdefoe\Curio\Lookup\Http::class, $fake);
+        $this->app()->getContainer()->instance(\ErnestDefoe\Curio\Lookup\Http::class, $fake);
 
         $scan = fn (string $code) => $this->json($this->send($this->request('POST', '/api/curio/lookup', [
             'authenticatedAs' => 3,
@@ -976,11 +976,11 @@ class CurioTest extends TestCase
         $this->put('ernestdefoe-curio.ebay_app_id', 'Forum-Curio-PRD-1');
         $this->put('ernestdefoe-curio.ebay_cert_id', 'PRD-cert');
         $this->fakeIgdb();
-        $igdb = $this->app()->getContainer()->make(\Ernestdefoe\Curio\Lookup\Http::class);
-        $fake = new class($igdb) extends \Ernestdefoe\Curio\Lookup\Http {
+        $igdb = $this->app()->getContainer()->make(\ErnestDefoe\Curio\Lookup\Http::class);
+        $fake = new class($igdb) extends \ErnestDefoe\Curio\Lookup\Http {
             public array $asked = [];
 
-            public function __construct(private \Ernestdefoe\Curio\Lookup\Http $igdb)
+            public function __construct(private \ErnestDefoe\Curio\Lookup\Http $igdb)
             {
             }
 
@@ -989,7 +989,7 @@ class CurioTest extends TestCase
                 $this->asked[] = $service.' '.($query['GTIN'] ?? $query['upc'] ?? $query['gtin'] ?? '');
 
                 return match ($service) {
-                    'icecat' => throw new \Ernestdefoe\Curio\Lookup\LookupException('icecat request failed (400)'),
+                    'icecat' => throw new \ErnestDefoe\Curio\Lookup\LookupException('icecat request failed (400)'),
                     'ebay' => json_decode(file_get_contents(__DIR__.'/../../fixtures/ebay/search-hit.json'), true),
                     default => ['code' => 'OK', 'items' => []],
                 };
@@ -1000,7 +1000,7 @@ class CurioTest extends TestCase
                 return $service === 'ebay-token' ? ['access_token' => 'tok', 'expires_in' => 7200] : $this->igdb->post($service, $url, $query, $headers, $body, $timeout);
             }
         };
-        $this->app()->getContainer()->instance(\Ernestdefoe\Curio\Lookup\Http::class, $fake);
+        $this->app()->getContainer()->instance(\ErnestDefoe\Curio\Lookup\Http::class, $fake);
 
         $found = $this->json($this->send($this->request('POST', '/api/curio/lookup', [
             'authenticatedAs' => 3,
@@ -1057,7 +1057,7 @@ class CurioTest extends TestCase
 
         // An item saved with a barcode still teaches the forum, but nothing is answered from it while off.
         $this->assertSame(['code' => '0045496428778', 'results' => [], 'fields' => [], 'title' => null, 'known' => false],
-            resolve(BarcodeLookup::class)->lookup(\Ernestdefoe\Curio\Type::query()->find($this->typeId('games')), '0045496428778', 3));
+            resolve(BarcodeLookup::class)->lookup(\ErnestDefoe\Curio\Type::query()->find($this->typeId('games')), '0045496428778', 3));
 
         $forum = $this->json($this->send($this->request('GET', '/api')));
         $this->assertFalse($forum['data']['attributes']['curioBarcodes']);
@@ -1067,11 +1067,11 @@ class CurioTest extends TestCase
     private function fakeBarcodeServices(): object
     {
         $this->fakeIgdb();
-        $igdb = $this->app()->getContainer()->make(\Ernestdefoe\Curio\Lookup\Http::class);
-        $fake = new class($igdb) extends \Ernestdefoe\Curio\Lookup\Http {
+        $igdb = $this->app()->getContainer()->make(\ErnestDefoe\Curio\Lookup\Http::class);
+        $fake = new class($igdb) extends \ErnestDefoe\Curio\Lookup\Http {
             public array $asked = [];
 
-            public function __construct(private \Ernestdefoe\Curio\Lookup\Http $igdb)
+            public function __construct(private \ErnestDefoe\Curio\Lookup\Http $igdb)
             {
             }
 
@@ -1080,7 +1080,7 @@ class CurioTest extends TestCase
                 $this->asked[] = $service.' '.($query['GTIN'] ?? $query['upc'] ?? $query['gtin'] ?? $query['barcode'] ?? $query['ean'] ?? '');
 
                 return match ($service) {
-                    'icecat' => throw new \Ernestdefoe\Curio\Lookup\LookupException('icecat request failed (400)'),
+                    'icecat' => throw new \ErnestDefoe\Curio\Lookup\LookupException('icecat request failed (400)'),
                     // A 404, "No data returned", comes back from Http as [].
                     'barcodelookup' => [],
                     'eansearch' => [['ean' => $query['ean'], 'name' => 'Metroid Dread Nintendo Switch', 'categoryId' => '0', 'categoryName' => 'Video Games', 'issuingCountry' => 'US']],
@@ -1094,7 +1094,7 @@ class CurioTest extends TestCase
                 return $service === 'ebay-token' ? ['access_token' => 'tok', 'expires_in' => 7200] : $this->igdb->post($service, $url, $query, $headers, $body, $timeout);
             }
         };
-        $this->app()->getContainer()->instance(\Ernestdefoe\Curio\Lookup\Http::class, $fake);
+        $this->app()->getContainer()->instance(\ErnestDefoe\Curio\Lookup\Http::class, $fake);
 
         return $fake;
     }
@@ -1118,7 +1118,7 @@ class CurioTest extends TestCase
     #[Test]
     public function an_igdb_game_brings_its_developer_publisher_date_platforms_and_genres(): void
     {
-        $details = \Ernestdefoe\Curio\Lookup\Sources\Igdb::normalise([
+        $details = \ErnestDefoe\Curio\Lookup\Sources\Igdb::normalise([
             'name' => 'Metroid Dread', 'slug' => 'metroid-dread', 'first_release_date' => 1633651200,
             'platforms' => [['name' => 'Nintendo Switch']], 'genres' => [['name' => 'Platform']],
             'involved_companies' => [
@@ -1130,8 +1130,8 @@ class CurioTest extends TestCase
         $this->assertSame(['P5794', 'metroid-dread'], $details['wikidata']);
         $this->assertSame([
             'developer' => ['MercurySteam'], 'publisher' => ['Nintendo'], 'platforms' => ['Nintendo Switch'], 'genres' => ['Platform'], 'released' => '2021-10-08',
-        ], \Ernestdefoe\Curio\Lookup\WorkResolver::facts($details['facts']));
-        $this->assertNull(\Ernestdefoe\Curio\Lookup\WorkResolver::facts(['developer' => 'not a list', 'released' => '8 Oct']));
+        ], \ErnestDefoe\Curio\Lookup\WorkResolver::facts($details['facts']));
+        $this->assertNull(\ErnestDefoe\Curio\Lookup\WorkResolver::facts(['developer' => 'not a list', 'released' => '8 Oct']));
     }
 
     #[Test]
@@ -1167,15 +1167,15 @@ class CurioTest extends TestCase
     public function igdb_finds_games_filed_as_bundles_but_keeps_shop_bundles_under_the_games(): void
     {
         // UFO 50 and Collection of SaGa are bundles on IGDB (game_type 3), Shadow of the Erdtree an expansion (2), story DLC is DLC (1); mods (5) and packs (13) stay out.
-        $types = explode(',', trim(\Ernestdefoe\Curio\Lookup\Sources\Igdb::GAME_TYPES, '()'));
+        $types = explode(',', trim(\ErnestDefoe\Curio\Lookup\Sources\Igdb::GAME_TYPES, '()'));
         $this->assertContains('3', $types);
         $this->assertContains('2', $types);
         $this->assertContains('1', $types);
         $this->assertEmpty(array_intersect(['5', '13'], $types));
         // Editions of another game (version_parent set) are searched: Shovel Knight: Treasure Trove, Romancing SaGa ... International Special Edition.
-        $this->assertStringNotContainsString('version_parent', \Ernestdefoe\Curio\Lookup\Sources\Igdb::WHERE);
+        $this->assertStringNotContainsString('version_parent', \ErnestDefoe\Curio\Lookup\Sources\Igdb::WHERE);
 
-        $titles = fn (string $q, array $games) => array_column(\Ernestdefoe\Curio\Lookup\Sources\Igdb::rank($games, $q), 'name');
+        $titles = fn (string $q, array $games) => array_column(\ErnestDefoe\Curio\Lookup\Sources\Igdb::rank($games, $q), 'name');
 
         // IGDB's answers, in IGDB's order (2026-10-25).
         $this->assertSame(['UFO 50', 'UFO 50 Nonograms'], $titles('ufo 50', [
@@ -1191,10 +1191,10 @@ class CurioTest extends TestCase
             ['name' => 'no id'],
         ]));
         // Each result says what it is, so the versions can be told apart.
-        $this->assertNull(\Ernestdefoe\Curio\Lookup\Sources\Igdb::release(['game_type' => 0]));
-        $this->assertSame('expansion', \Ernestdefoe\Curio\Lookup\Sources\Igdb::release(['game_type' => 2]));
-        $this->assertSame('edition', \Ernestdefoe\Curio\Lookup\Sources\Igdb::release(['game_type' => 0, 'version_parent' => 119133]));
-        $this->assertNull(\Ernestdefoe\Curio\Lookup\Sources\Igdb::release(['game_type' => 99]));
+        $this->assertNull(\ErnestDefoe\Curio\Lookup\Sources\Igdb::release(['game_type' => 0]));
+        $this->assertSame('expansion', \ErnestDefoe\Curio\Lookup\Sources\Igdb::release(['game_type' => 2]));
+        $this->assertSame('edition', \ErnestDefoe\Curio\Lookup\Sources\Igdb::release(['game_type' => 0, 'version_parent' => 119133]));
+        $this->assertNull(\ErnestDefoe\Curio\Lookup\Sources\Igdb::release(['game_type' => 99]));
 
         // An expansion ranks by its ratings; unrated DLC comes after every game.
         $this->assertSame(['Elden Ring', 'Elden Ring: Shadow of the Erdtree', 'Elden Ring Demake', 'Elden Ring: Tarnished Pack'], $titles('Elden Ring', [
@@ -1215,7 +1215,7 @@ class CurioTest extends TestCase
     #[Test]
     public function igdb_editions_come_after_their_game_unless_named_exactly(): void
     {
-        $titles = fn (string $q, array $games) => array_column(\Ernestdefoe\Curio\Lookup\Sources\Igdb::rank($games, $q), 'name');
+        $titles = fn (string $q, array $games) => array_column(\ErnestDefoe\Curio\Lookup\Sources\Igdb::rank($games, $q), 'name');
 
         // IGDB's answers (2026-10-26). An edition never leads a plain search ...
         $this->assertSame(['Shovel Knight', 'Shovel Knight: Treasure Trove', 'Shovel Knight: Specter of Torment', 'Unnamed Shovel Knight Sequel'], $titles('Shovel Knight', [
@@ -1719,7 +1719,7 @@ class CurioTest extends TestCase
     {
         $container = $this->app()->getContainer();
         $container->make(\Flarum\Locale\LocaleManager::class)->addLocale('fr', 'Français');
-        $container->instance(\Ernestdefoe\Curio\Translation\Wikidata::class, new class extends \Ernestdefoe\Curio\Translation\Wikidata {
+        $container->instance(\ErnestDefoe\Curio\Translation\Wikidata::class, new class extends \ErnestDefoe\Curio\Translation\Wikidata {
             public function __construct()
             {
             }
@@ -1932,7 +1932,7 @@ class CurioTest extends TestCase
     private function fakeCards(): object
     {
         $container = $this->app()->getContainer();
-        $fake = new class($container->make(\Illuminate\Contracts\Cache\Repository::class), $container->make(\Flarum\Http\UrlGenerator::class)) extends \Ernestdefoe\Curio\Lookup\Http {
+        $fake = new class($container->make(\Illuminate\Contracts\Cache\Repository::class), $container->make(\Flarum\Http\UrlGenerator::class)) extends \ErnestDefoe\Curio\Lookup\Http {
             public array $calls = [];
 
             public function json(string $service, string $url, array $query = [], array $headers = [], float $timeout = 6): array
@@ -1960,7 +1960,7 @@ class CurioTest extends TestCase
                 };
             }
         };
-        $container->instance(\Ernestdefoe\Curio\Lookup\Http::class, $fake);
+        $container->instance(\ErnestDefoe\Curio\Lookup\Http::class, $fake);
 
         return $fake;
     }
@@ -2034,12 +2034,12 @@ class CurioTest extends TestCase
             ['label' => 'PC', 'fields' => ['platform' => 'PC (Microsoft Windows)']],
             ['label' => 'Nintendo Switch', 'fields' => ['platform' => 'Nintendo Switch']],
             ['label' => 'Linux', 'fields' => ['platform' => 'Linux']],
-        ], \Ernestdefoe\Curio\Lookup\Sources\Igdb::platforms(['platforms' => [
+        ], \ErnestDefoe\Curio\Lookup\Sources\Igdb::platforms(['platforms' => [
             ['id' => 3, 'name' => 'Linux'], ['id' => 130, 'name' => 'Nintendo Switch'], ['id' => 6, 'name' => 'PC (Microsoft Windows)', 'abbreviation' => 'PC'],
         ]]));
 
         // Through Marquee, the platforms are the first part of its line ("PC, PS5 +4 · Action").
-        $marquee = new \Ernestdefoe\Curio\Lookup\Sources\Marquee('game', fn () => [
+        $marquee = new \ErnestDefoe\Curio\Lookup\Sources\Marquee('game', fn () => [
             ['id' => 1, 'title' => 'Hades', 'subtitle' => 'PC, PS5, Switch +4 · Action, RPG'],
             ['id' => 2, 'title' => 'Only genres', 'subtitle' => 'Action, RPG'],
             ['id' => 3, 'title' => 'Only platforms', 'subtitle' => 'PS4, Vita'],
@@ -2056,7 +2056,7 @@ class CurioTest extends TestCase
     #[Test]
     public function an_imported_card_is_matched_only_to_the_printing_with_its_number(): void
     {
-        $same = new \ReflectionMethod(\Ernestdefoe\Curio\Console\MatchWorks::class, 'sameNumber');
+        $same = new \ReflectionMethod(\ErnestDefoe\Curio\Console\MatchWorks::class, 'sameNumber');
         $this->assertTrue($same->invoke(null, '136/189', '136'));
         $this->assertTrue($same->invoke(null, '036', '36/102'));
         $this->assertFalse($same->invoke(null, '136/189', '135'));
@@ -2066,27 +2066,27 @@ class CurioTest extends TestCase
     #[Test]
     public function a_card_search_reads_the_set_and_number_after_the_name(): void
     {
-        $q = \Ernestdefoe\Curio\Lookup\CardQuery::parse('Goomy fst 195/264');
+        $q = \ErnestDefoe\Curio\Lookup\CardQuery::parse('Goomy fst 195/264');
         $this->assertSame([['Goomy fst', null, '195'], ['Goomy', 'fst', '195'], ['', 'Goomy fst', '195'], ['Goomy fst 195/264', null, null], ['Goomy fst', '195/264', null], ['Goomy', 'fst 195/264', null]], $q->attempts());
         $this->assertSame('264', $q->total);
-        $this->assertSame([['Goomy', null, null]], \Ernestdefoe\Curio\Lookup\CardQuery::parse('Goomy')->attempts());
-        $this->assertSame('LOB-EN001', \Ernestdefoe\Curio\Lookup\CardQuery::parse('lob-en001')->code);
+        $this->assertSame([['Goomy', null, null]], \ErnestDefoe\Curio\Lookup\CardQuery::parse('Goomy')->attempts());
+        $this->assertSame('LOB-EN001', \ErnestDefoe\Curio\Lookup\CardQuery::parse('lob-en001')->code);
         // Japanese-style promos: the set code after the slash, or before the number with no name.
-        $this->assertSame([['', 'SV-P', '201']], \Ernestdefoe\Curio\Lookup\CardQuery::parse('201/SV-P')->attempts());
-        $this->assertSame([['シャリタツ', 'SV-P', '201']], \Ernestdefoe\Curio\Lookup\CardQuery::parse('シャリタツ 201/SV-P')->attempts());
-        $this->assertSame(['', 'SV-P', '201'], \Ernestdefoe\Curio\Lookup\CardQuery::parse('SV-P 201')->attempts()[1]);
-        $this->assertSame(['TG30', null], [\Ernestdefoe\Curio\Lookup\CardQuery::parse('Pikachu TG05/TG30')->total, \Ernestdefoe\Curio\Lookup\CardQuery::parse('Pikachu TG05/TG30')->set]);
-        $this->assertSame([['201', null, null]], \Ernestdefoe\Curio\Lookup\CardQuery::parse('201')->attempts());
-        $this->assertTrue(\Ernestdefoe\Curio\Lookup\CardQuery::sameNumber('066', '66'));
-        $this->assertTrue(\Ernestdefoe\Curio\Lookup\CardQuery::sameNumber('TG05', 'tg5'));
-        $this->assertFalse(\Ernestdefoe\Curio\Lookup\CardQuery::sameNumber('195', '19'));
+        $this->assertSame([['', 'SV-P', '201']], \ErnestDefoe\Curio\Lookup\CardQuery::parse('201/SV-P')->attempts());
+        $this->assertSame([['シャリタツ', 'SV-P', '201']], \ErnestDefoe\Curio\Lookup\CardQuery::parse('シャリタツ 201/SV-P')->attempts());
+        $this->assertSame(['', 'SV-P', '201'], \ErnestDefoe\Curio\Lookup\CardQuery::parse('SV-P 201')->attempts()[1]);
+        $this->assertSame(['TG30', null], [\ErnestDefoe\Curio\Lookup\CardQuery::parse('Pikachu TG05/TG30')->total, \ErnestDefoe\Curio\Lookup\CardQuery::parse('Pikachu TG05/TG30')->set]);
+        $this->assertSame([['201', null, null]], \ErnestDefoe\Curio\Lookup\CardQuery::parse('201')->attempts());
+        $this->assertTrue(\ErnestDefoe\Curio\Lookup\CardQuery::sameNumber('066', '66'));
+        $this->assertTrue(\ErnestDefoe\Curio\Lookup\CardQuery::sameNumber('TG05', 'tg5'));
+        $this->assertFalse(\ErnestDefoe\Curio\Lookup\CardQuery::sameNumber('195', '19'));
     }
 
     /** Pokémon, Magic and Yu-Gi-Oh! answered by a fake with sets, codes and a name printed 30 times. */
     private function fakeCardCatalogue(): object
     {
         $container = $this->app()->getContainer();
-        $fake = new class($container->make(\Illuminate\Contracts\Cache\Repository::class), $container->make(\Flarum\Http\UrlGenerator::class)) extends \Ernestdefoe\Curio\Lookup\Http {
+        $fake = new class($container->make(\Illuminate\Contracts\Cache\Repository::class), $container->make(\Flarum\Http\UrlGenerator::class)) extends \ErnestDefoe\Curio\Lookup\Http {
             public array $calls = [];
 
             public function json(string $service, string $url, array $query = [], array $headers = [], float $timeout = 6): array
@@ -2135,7 +2135,7 @@ class CurioTest extends TestCase
                 return ['data' => ['sets' => [['id' => 'xy7', 'tcgOnline' => 'AOR'], ['id' => 'swsh8', 'tcgOnline' => null]]]];
             }
         };
-        $container->instance(\Ernestdefoe\Curio\Lookup\Http::class, $fake);
+        $container->instance(\ErnestDefoe\Curio\Lookup\Http::class, $fake);
 
         return $fake;
     }
@@ -2227,12 +2227,12 @@ class CurioTest extends TestCase
         $id = $this->newCollection(3, [], 'cards');
         $item = (int) $this->json($this->item(3, $id, ['title' => 'Fouinar'], 7))['data']['id'];
 
-        $this->app()->getContainer()->make(\Ernestdefoe\Curio\Lookup\WorkResolver::class)->refreshCard(\Ernestdefoe\Curio\Work::query()->findOrFail(7));
+        $this->app()->getContainer()->make(\ErnestDefoe\Curio\Lookup\WorkResolver::class)->refreshCard(\ErnestDefoe\Curio\Work::query()->findOrFail(7));
 
         $work = $this->database()->table('curio_works')->where('id', 7)->first();
         $this->assertSame('Kouki Saitou', $work->creator);
         $this->assertSame(['normal', 'reverse'], json_decode($work->facts, true)['card']['variants']);
-        $this->assertGreaterThan(\Ernestdefoe\Curio\Console\MatchWorks::CARD_MARK, (string) $work->refreshed_at);
+        $this->assertGreaterThan(\ErnestDefoe\Curio\Console\MatchWorks::CARD_MARK, (string) $work->refreshed_at);
         $this->assertSame('Kouki Saitou', $this->database()->table('curio_items')->where('id', $item)->value('subtitle'));
     }
 
@@ -2528,7 +2528,7 @@ class CurioTest extends TestCase
     private function fakeTrickOrTrade(): object
     {
         $container = $this->app()->getContainer();
-        $fake = new class($container->make(\Illuminate\Contracts\Cache\Repository::class), $container->make(\Flarum\Http\UrlGenerator::class)) extends \Ernestdefoe\Curio\Lookup\Http {
+        $fake = new class($container->make(\Illuminate\Contracts\Cache\Repository::class), $container->make(\Flarum\Http\UrlGenerator::class)) extends \ErnestDefoe\Curio\Lookup\Http {
             public array $calls = [];
 
             public function json(string $service, string $url, array $query = [], array $headers = [], float $timeout = 6): array
@@ -2560,7 +2560,7 @@ class CurioTest extends TestCase
                 };
             }
         };
-        $container->instance(\Ernestdefoe\Curio\Lookup\Http::class, $fake);
+        $container->instance(\ErnestDefoe\Curio\Lookup\Http::class, $fake);
 
         return $fake;
     }
@@ -2775,7 +2775,7 @@ class CurioTest extends TestCase
     #[Test]
     public function an_edition_or_dlc_names_its_game_and_an_expansion_stays_its_own(): void
     {
-        $bases = \Ernestdefoe\Curio\Lookup\GameBases::bases([
+        $bases = \ErnestDefoe\Curio\Lookup\GameBases::bases([
             ['id' => 101, 'game_type' => 0, 'version_parent' => ['id' => 100, 'name' => 'Pragmata']],
             ['id' => 102, 'game_type' => 1, 'parent_game' => ['id' => 100, 'name' => 'Pragmata']],
             ['id' => 103, 'game_type' => 2, 'parent_game' => ['id' => 100, 'name' => 'Pragmata']],
@@ -2791,7 +2791,7 @@ class CurioTest extends TestCase
     public function a_marquee_card_knows_the_readers_copy_and_how_many_members_have_it_in_two_queries(): void
     {
         $users = $this->app()->getContainer()->make(\Flarum\User\UserRepository::class);
-        $card = fn (?int $as, string $kind = 'music', string $id = '302127') => \Ernestdefoe\Curio\Api\MarqueeCard::for(
+        $card = fn (?int $as, string $kind = 'music', string $id = '302127') => \ErnestDefoe\Curio\Api\MarqueeCard::for(
             (object) ['kind' => $kind, 'external_id' => $id],
             $as ? $users->findOrFail($as) : new \Flarum\User\Guest()
         );
@@ -2834,7 +2834,7 @@ class CurioTest extends TestCase
         $reader->hasPermission('ernestdefoe-curio.view');
         $db->flushQueryLog();
         $db->enableQueryLog();
-        \Ernestdefoe\Curio\Api\MarqueeCard::for((object) ['kind' => 'music', 'external_id' => '302127'], $reader);
+        \ErnestDefoe\Curio\Api\MarqueeCard::for((object) ['kind' => 'music', 'external_id' => '302127'], $reader);
         $this->assertCount(2, $db->getQueryLog());
         $db->disableQueryLog();
     }
@@ -2887,7 +2887,7 @@ class CurioTest extends TestCase
     #[Test]
     public function the_daily_prune_deletes_look_ups_nobody_added(): void
     {
-        $pruner = $this->app()->getContainer()->make(\Ernestdefoe\Curio\Lookup\WorkPruner::class);
+        $pruner = $this->app()->getContainer()->make(\ErnestDefoe\Curio\Lookup\WorkPruner::class);
         $old = Carbon::now()->subDays(2);
         $this->database()->table('curio_works')->where('id', 1)->update(['created_at' => $old]);
         $this->database()->table('curio_works')->insert([

@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Curio\Badges;
+namespace ErnestDefoe\Curio\Badges;
 
-use Ernestdefoe\Curio\Event\CollectionCreated;
-use Ernestdefoe\Curio\Event\ItemsChanged;
+use ErnestDefoe\Curio\Event\CollectionCreated;
+use ErnestDefoe\Curio\Event\ItemsChanged;
 use FoF\Badges\BadgeAwarder;
 use FoF\Badges\Trigger\TriggerEvaluator;
 

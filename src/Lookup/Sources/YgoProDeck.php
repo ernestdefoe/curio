@@ -1,14 +1,14 @@
 <?php
 
-namespace Ernestdefoe\Curio\Lookup\Sources;
+namespace ErnestDefoe\Curio\Lookup\Sources;
 
-use Ernestdefoe\Curio\Lookup\Budget;
-use Ernestdefoe\Curio\Lookup\CardQuery;
-use Ernestdefoe\Curio\Lookup\Http;
-use Ernestdefoe\Curio\Lookup\LookupException;
-use Ernestdefoe\Curio\Lookup\Paged;
-use Ernestdefoe\Curio\Lookup\Source;
-use Ernestdefoe\Curio\Translation\WorkTexts;
+use ErnestDefoe\Curio\Lookup\Budget;
+use ErnestDefoe\Curio\Lookup\CardQuery;
+use ErnestDefoe\Curio\Lookup\Http;
+use ErnestDefoe\Curio\Lookup\LookupException;
+use ErnestDefoe\Curio\Lookup\Paged;
+use ErnestDefoe\Curio\Lookup\Source;
+use ErnestDefoe\Curio\Translation\WorkTexts;
 use Flarum\Locale\TranslatorInterface;
 use Illuminate\Contracts\Cache\Repository as Cache;
 
