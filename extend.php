@@ -187,4 +187,9 @@ return [
         ->schedule(LinkEditions::class, function (Event $event): void {
             $event->hourly()->withoutOverlapping();
         }),
+
+    // Listeners written for the old Ernestdefoe\Curio\ spelling (before 1.28.3) still hear each event once.
+    (new \Flarum\Extend\Event())
+        ->listen(\ErnestDefoe\Curio\Event\CollectionCreated::class, \ErnestDefoe\Curio\Listener\OldEventNames::class)
+        ->listen(\ErnestDefoe\Curio\Event\ItemsChanged::class, \ErnestDefoe\Curio\Listener\OldEventNames::class),
 ];
