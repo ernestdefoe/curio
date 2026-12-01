@@ -16,7 +16,7 @@ class Marquee implements Source
     /** Marquee's kind → Wikidata property for its id. */
     private const WIKIDATA = ['movie' => 'P4947', 'tv' => 'P4983'];
 
-    private const EXCEPTION = 'Ernestdefoe\Marquee\Source\SourceException';
+    private const EXCEPTION = 'ErnestDefoe\Marquee\Source\SourceException';
 
     /**
      * Marquee's source is reached through two closures, so this class loads

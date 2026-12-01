@@ -18,7 +18,7 @@ class GameBases
 {
     private const DLC = 1;
 
-    private const CLIENT = 'Ernestdefoe\Marquee\Source\IgdbClient';
+    private const CLIENT = 'ErnestDefoe\Marquee\Source\IgdbClient';
 
     public function __construct(private Igdb $igdb, private ExtensionManager $extensions, private Container $container)
     {

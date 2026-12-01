@@ -14,6 +14,9 @@
         "php": "^8.3",
         "flarum/core": "^2.0"
     },
+    "conflict": {
+        "ernestdefoe/marquee": "<1.26.4"
+    },
     "suggest": {
         "ernestdefoe/marquee": "Adds film, TV and game search (TMDB and IGDB) to Curio's look-ups.",
         "fof/badges": "Award badges for items in members' collections and collections made with FoF Badges triggers (^2.0)."

@@ -81,7 +81,7 @@ class Sources
 
     private function marquee(string $kind): ?Source
     {
-        $registry = 'Ernestdefoe\Marquee\Source\Sources';
+        $registry = 'ErnestDefoe\Marquee\Source\Sources';
 
         if (! class_exists($registry) || ! $this->extensions->isEnabled('ernestdefoe-marquee')) {
             return null;
