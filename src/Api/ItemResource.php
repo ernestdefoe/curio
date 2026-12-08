@@ -28,6 +28,7 @@ use Flarum\Post\Exception\FloodingException;
 use Flarum\User\Exception\PermissionDeniedException;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Contracts\Container\Container;
 use Illuminate\Contracts\Queue\Queue;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Arr;
@@ -53,7 +54,9 @@ class ItemResource extends AbstractDatabaseResource
         private Images $images,
         private Titles $titles,
         private CollectionStats $stats,
-        private BarcodeLookup $barcodes,
+        // BarcodeLookup (every barcode service) is made only when an item with a barcode is added:
+        // this resource is made on every API request.
+        private Container $container,
         private WorkPruner $works,
         private WorkTexts $texts,
         private TranslatorInterface $translator,
@@ -191,7 +194,7 @@ class ItemResource extends AbstractDatabaseResource
         $this->audit($context->getActor(), $model, $model->wasRecentlyCreated ? 'added' : 'changed');
 
         if ($model->wasRecentlyCreated && $model->barcode) {
-            $this->barcodes->remember($model->barcode, $model->work_id, $model->title, $model->fields ?? [], $model->work_id ? (string) $model->work?->source : 'member');
+            $this->container->make(BarcodeLookup::class)->remember($model->barcode, $model->work_id, $model->title, $model->fields ?? [], $model->work_id ? (string) $model->work?->source : 'member');
         }
 
         if ($model->collection) {

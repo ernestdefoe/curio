@@ -4,6 +4,7 @@ namespace ErnestDefoe\Curio\Tests\integration\api;
 
 use Carbon\Carbon;
 use ErnestDefoe\Curio\Lookup\BarcodeLookup;
+use ErnestDefoe\Curio\Lookup\Sources;
 use ErnestDefoe\Curio\Lookup\UpcItemDb;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;
 use Flarum\Testing\integration\TestCase;
@@ -2946,5 +2947,22 @@ class CurioTest extends TestCase
         $second = $this->newCollection(3, ['name' => 'Second']);
         $this->assertSame(1, $updates(fn () => $this->send($this->request('POST', '/api/curio-collections/order', ['authenticatedAs' => 3, 'json' => ['ids' => [$second, $id]]])), 'curio_collections'));
         $this->assertSame([$second, $id], $this->database()->table('curio_collections')->where('user_id', 3)->orderBy('position')->pluck('id')->map('intval')->all());
+    }
+
+    /** Curio's resources are made on every API request: the look-up services must not be built with them. */
+    #[Test]
+    public function an_ordinary_api_request_builds_no_lookup_services(): void
+    {
+        $response = $this->get('/api/discussions', [], 1);
+        $this->assertSame(200, $response->getStatusCode());
+
+        $container = $this->app()->getContainer();
+        $this->assertFalse($container->resolved(BarcodeLookup::class));
+        $this->assertFalse($container->resolved(Sources::class));
+
+        // Still there when they are needed.
+        $types = $this->json($this->get('/api/curio-types', [], 1))['data'];
+        $this->assertContains(true, array_column(array_column($types, 'attributes'), 'searchable'));
+        $this->assertTrue($container->resolved(Sources::class));
     }
 }

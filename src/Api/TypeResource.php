@@ -13,6 +13,7 @@ use Flarum\Api\Sort\SortColumn;
 use Flarum\Foundation\ValidationException;
 use Flarum\Locale\TranslatorInterface;
 use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Contracts\Container\Container;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Str;
 use Tobyz\JsonApiServer\Context as OriginalContext;
@@ -25,8 +26,19 @@ use Tobyz\JsonApiServer\Context as OriginalContext;
  */
 class TypeResource extends AbstractDatabaseResource
 {
-    public function __construct(private Sources $sources, private TranslatorInterface $translator, private Cache $cache)
+    private ?Sources $sources = null;
+
+    /**
+     * Sources (every look-up service) is built on first use: this resource is made on every
+     * API request, and only the types' "searchable" field needs it.
+     */
+    public function __construct(private Container $container, private TranslatorInterface $translator, private Cache $cache)
     {
+    }
+
+    private function sources(): Sources
+    {
+        return $this->sources ??= $this->container->make(Sources::class);
     }
 
     public function type(): string
@@ -171,7 +183,7 @@ class TypeResource extends AbstractDatabaseResource
                 ->writable(),
             // Whether a title search exists for it here (films, TV and games need Marquee).
             Schema\Boolean::make('searchable')
-                ->get(fn (Type $type) => $this->sources->searchable($type)),
+                ->get(fn (Type $type) => $this->sources()->searchable($type)),
         ];
     }
 
