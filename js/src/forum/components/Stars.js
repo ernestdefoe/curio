@@ -1,10 +1,11 @@
 import Component from 'flarum/common/Component';
 import { ratingAt, starsLabel } from '../../common/rating';
+import { fromStart } from '../../common/kit/rtl';
 
-/** The half star under a pointer, from where it is on the row (offsetX is unreliable for touch). */
+/** The half star under a pointer, from where it is on the row (offsetX is unreliable for touch). Right to left, the stars fill from the right. */
 const at = (e) => {
   const r = e.currentTarget.getBoundingClientRect();
-  return ratingAt(e.clientX - r.left, r.width);
+  return ratingAt(fromStart(new DOMRect(e.clientX, 0, 0, 0), r, e.currentTarget), r.width);
 };
 
 /**

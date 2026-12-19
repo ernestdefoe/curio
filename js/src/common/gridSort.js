@@ -1,3 +1,4 @@
+import { arrowStep } from './kit/rtl';
 /**
  * Drag-to-reorder for a grid, with pointer events so a mouse, a pen and a
  * finger all work. Only active while the owner is arranging (so on a phone a
@@ -17,9 +18,9 @@ export default class GridSort {
       tabindex: 0,
       'aria-roledescription': 'sortable',
       onpointerdown: (e) => this.start(e, index),
-      // Keyboards move a card one place left or right.
+      // Keyboards move a card one place along the grid (ArrowLeft is later on a right-to-left forum).
       onkeydown: (e) => {
-        const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+        const step = arrowStep(e.key, e.currentTarget) || { ArrowUp: -1, ArrowDown: 1 }[e.key];
         const items = this.getItems();
         const to = index + (step || 0);
         if (!step || to < 0 || to >= items.length) return;
