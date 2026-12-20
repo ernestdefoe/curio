@@ -1,4 +1,3 @@
-import { arrowStep } from './kit/rtl';
 /**
  * Drag-to-reorder for a grid, with pointer events so a mouse, a pen and a
  * finger all work. Only active while the owner is arranging (so on a phone a
@@ -20,7 +19,11 @@ export default class GridSort {
       onpointerdown: (e) => this.start(e, index),
       // Keyboards move a card one place along the grid (ArrowLeft is later on a right-to-left forum).
       onkeydown: (e) => {
-        const step = arrowStep(e.key, e.currentTarget) || { ArrowUp: -1, ArrowDown: 1 }[e.key];
+        // Plain JS on purpose (the node tests import this file): left/right swap on a right-to-left forum.
+        const rtl =
+          typeof getComputedStyle === 'function' && e.currentTarget instanceof Element && getComputedStyle(e.currentTarget).direction === 'rtl';
+        const flip = rtl ? -1 : 1;
+        const step = { ArrowLeft: -flip, ArrowUp: -1, ArrowRight: flip, ArrowDown: 1 }[e.key];
         const items = this.getItems();
         const to = index + (step || 0);
         if (!step || to < 0 || to >= items.length) return;
