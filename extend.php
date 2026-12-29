@@ -18,6 +18,7 @@ use ErnestDefoe\Curio\Notification\ProgressChangedBlueprint;
 use ErnestDefoe\Curio\Notification\RatingChangedBlueprint;
 use ErnestDefoe\Curio\Notification\WishlistAddedBlueprint;
 use ErnestDefoe\Curio\Notification\WishlistMatchBlueprint;
+use ErnestDefoe\Curio\Pictures;
 use ErnestDefoe\Curio\Search;
 use ErnestDefoe\Curio\Settings;
 use Flarum\Api\Context;
@@ -119,6 +120,8 @@ return [
     // FoF Badges triggers: items in a member's collections and collections made.
     // Nothing of FoF Badges is loaded unless it is enabled.
     (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()])
         ->whenExtensionEnabled('fof-badges', fn () => [
             (new Extend\ServiceProvider())
                 ->register(Badges\BadgesServiceProvider::class),

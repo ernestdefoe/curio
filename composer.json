@@ -20,7 +20,8 @@
     },
     "suggest": {
         "ernestdefoe/marquee": "Adds film, TV and game search (TMDB and IGDB) to Curio's look-ups.",
-        "fof/badges": "Award badges for items in members' collections and collections made with FoF Badges triggers (^2.0)."
+        "fof/badges": "Award badges for items in members' collections and collections made with FoF Badges triggers (^2.0).",
+        "ianm/gravatar": "Top collectors show the same Gravatar pictures as on the rest of the forum."
     },
     "extra": {
         "flarum-extension": {
@@ -31,7 +32,7 @@
                 "backgroundColor": "#5b3fd1",
                 "color": "#ffffff"
             },
-            "optional-dependencies": ["fof/badges", "ernestdefoe/marquee"]
+            "optional-dependencies": ["fof/badges", "ernestdefoe/marquee", "ianm/gravatar"]
         }
     },
     "minimum-stability": "beta",
@@ -51,7 +52,8 @@
         "flarum/phpstan": "^2.0",
         "flarum/testing": "^2.0",
         "flarum/tags": "^2.0",
-        "fof/badges": "^2.0"
+        "fof/badges": "^2.0",
+        "ianm/gravatar": "^2.0"
     },
     "scripts": {
         "test": [

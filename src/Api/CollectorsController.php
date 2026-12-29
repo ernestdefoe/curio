@@ -3,6 +3,7 @@
 namespace ErnestDefoe\Curio\Api;
 
 use ErnestDefoe\Curio\Collection;
+use ErnestDefoe\Curio\Pictures;
 use ErnestDefoe\Curio\Type;
 use Flarum\Http\RequestUtil;
 use Flarum\Http\SlugManager;
@@ -29,7 +30,7 @@ class CollectorsController implements RequestHandlerInterface
     /** "More" goes this deep. */
     private const MAX_OFFSET = 1000;
 
-    public function __construct(private SlugManager $slugs)
+    public function __construct(private SlugManager $slugs, private Pictures $pictures)
     {
     }
 
@@ -78,7 +79,7 @@ class CollectorsController implements RequestHandlerInterface
                 'attributes' => [
                     'username' => $user->username,
                     'displayName' => $user->display_name,
-                    'avatarUrl' => $user->avatar_url,
+                    'avatarUrl' => $this->pictures->of($user),
                     'slug' => $slugger->toSlug($user),
                 ],
             ])->values()->all(),
